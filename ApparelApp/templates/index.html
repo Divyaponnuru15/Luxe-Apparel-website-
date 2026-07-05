@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero-section hero text-center text-white"
+    style="background-image: url('{% static 'images/index_bg.jpg' %}');">
+    <div class="container position-relative z-1 reveal">
+        <div class="hero-content mx-auto" style="max-width: 800px; margin-top: 20px;">
+            <h1 class="display-3 fw-bold mb-4">Discover Your <span class="text-white">Style</span></h1>
+            <p class="lead mb-5 mx-auto" style="max-width: 600px;">
+                Shop the latest trends in apparel. Quality fashion designed for everyday elegance, bringing the boutique
+                right to your fingertips.
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{% url 'Login' %}" class="btn btn-primary-custom btn-lg">Shop Now</a>
+                <a href="{% url 'Register' %}" class="btn btn-outline-light btn-lg">Sign Up</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="row g-4 text-center">
+            <div class="col-md-4 reveal delay-1">
+                <i class="fa-solid fa-truck-fast fs-1 text-primary mb-3"></i>
+                <h5 class="fw-bold">Fast Delivery</h5>
+                <p class="text-muted">Extremely fast dispatching all across the state.</p>
+            </div>
+            <div class="col-md-4 reveal delay-2">
+                <i class="fa-solid fa-shield-halved fs-1 text-primary mb-3"></i>
+                <h5 class="fw-bold">Secure Payment</h5>
+                <p class="text-muted">High security transactions guaranteeing safe checkouts.</p>
+            </div>
+            <div class="col-md-4 reveal delay-3">
+                <i class="fa-solid fa-headset fs-1 text-primary mb-3"></i>
+                <h5 class="fw-bold">24/7 Support</h5>
+                <p class="text-muted">We're always here to assist you anytime.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

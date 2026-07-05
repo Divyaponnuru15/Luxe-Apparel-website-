@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block nav_links %}
+<li class="nav-item"><a class="nav-link nav-hover" href="{% url 'UserHome' %}"><i
+            class="fa-solid fa-house me-1"></i>Home</a></li>
+<li class="nav-item"><a class="nav-link nav-hover" href="{% url 'ItemSearch' %}"><i
+            class="fa-solid fa-magnifying-glass me-1"></i>Search Catalogue</a></li>
+<li class="nav-item"><a class="nav-link nav-hover" href="{% url 'ViewCart' %}"><i
+            class="fa-solid fa-cart-shopping me-1"></i>My Cart</a></li>
+<li class="nav-item"><a class="nav-link nav-hover" href="{% url 'TrackOrder' %}">Track Order</a></li>
+<li class="nav-item"><a class="nav-link nav-hover" href="{% url 'Feedback' %}">Feedback</a></li>
+<li class="nav-item ms-lg-3"><a class="btn btn-outline-danger btn-sm mt-1" href="{% url 'index' %}">Logout</a></li>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5 reveal">
+    <div class="text-center mb-5 mt-4">
+        <h2 class="display-6 fw-bold mb-3">Our <span class="text-gradient">Collection</span></h2>
+        <p class="text-muted lead">Explore our latest arrivals and premium staples.</p>
+    </div>
+
+    <!-- Product Grid -->
+    {% if products %}
+    <div class="row g-4 justify-content-start mb-5">
+        {% for p in products %}
+        {% if p.product_type == 'Jeans' or p.product_type == 'Shirts' or p.product_type == 'T-Shirts' or p.product_type == 'Jackets' %}
+        <div class="col-sm-6 col-md-4 col-lg-3 reveal delay-{{ forloop.counter0 }}">
+            <div class="glass-card h-100 d-flex flex-column">
+                <div class="product-img-wrapper" style="cursor: pointer;">
+                    <a href="{% url 'ProductDetail' %}?pid={{ p.productid }}">
+                        {% if p.image %}
+                        <img src="{% static 'products/' %}{{ p.image }}?v={% now 'U' %}" alt="{{ p.productname }}"
+                            style="width: 100%; height: 250px; object-fit: cover;">
+                        {% else %}
+                        <img src="https://via.placeholder.com/250" alt="{{ p.productname }}"
+                            style="width: 100%; height: 250px; object-fit: cover;">
+                        {% endif %}
+                    </a>
+                    <div class="position-absolute top-0 end-0 p-2">
+                        <span class="badge bg-primary rounded-pill shadow-sm py-2 px-3 fw-bold">₹{{ p.cost|floatformat:0|intcomma }}</span>
+                    </div>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                    <h5 class="fw-bold mb-1">
+                        <a href="{% url 'ProductDetail' %}?pid={{ p.productid }}"
+                            class="text-decoration-none text-reset">
+                            {{ p.productname }}
+                        </a>
+                    </h5>
+                    <p class="text-muted small mb-2"><i class="fa-solid fa-tag me-1"></i>{{ p.product_brand }} | {{ p.product_style }}</p>
+                    <p class="small text-secondary flex-grow-1">{{ p.description|truncatechars:60 }}</p>
+
+                    <div class="d-flex align-items-center gap-2 mt-3 pt-3 border-top">
+                        <a href="{% url 'AddCart' %}?pid={{ p.productid }}"
+                            class="btn btn-outline-primary btn-sm flex-grow-1 rounded-pill fw-bold">
+                            <i class="fa-solid fa-cart-plus me-1"></i>Add to Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+
+        {% for p in products %}
+        {% if p.product_type == 'Women Jeans' or p.product_type == 'Dresses' or p.product_type == 'Tops' or p.product_type == 'Halfsaree' or p.product_type == 'Saree' or p.product_type == 'Modern Dress' or p.product_type == 'Western Wear' %}
+        <div class="col-sm-6 col-md-4 col-lg-3 reveal delay-{{ forloop.counter0 }}">
+            <div class="glass-card h-100 d-flex flex-column">
+                <div class="product-img-wrapper" style="cursor: pointer;">
+                    <a href="{% url 'ProductDetail' %}?pid={{ p.productid }}">
+                        {% if p.image %}
+                        <img src="{% static 'products/' %}{{ p.image }}?v={% now 'U' %}" alt="{{ p.productname }}"
+                            style="width: 100%; height: 250px; object-fit: cover;">
+                        {% else %}
+                        <img src="https://via.placeholder.com/250" alt="{{ p.productname }}"
+                            style="width: 100%; height: 250px; object-fit: cover;">
+                        {% endif %}
+                    </a>
+                    <div class="position-absolute top-0 end-0 p-2">
+                        <span class="badge bg-primary rounded-pill shadow-sm py-2 px-3 fw-bold">₹{{ p.cost|floatformat:0|intcomma }}</span>
+                    </div>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                    <h5 class="fw-bold mb-1">
+                        <a href="{% url 'ProductDetail' %}?pid={{ p.productid }}"
+                            class="text-decoration-none text-reset">
+                            {{ p.productname }}
+                        </a>
+                    </h5>
+                    <p class="text-muted small mb-2"><i class="fa-solid fa-tag me-1"></i>{{ p.product_brand }} | {{ p.product_style }}</p>
+                    <p class="small text-secondary flex-grow-1">{{ p.description|truncatechars:60 }}</p>
+
+                    <div class="d-flex align-items-center gap-2 mt-3 pt-3 border-top">
+                        <a href="{% url 'AddCart' %}?pid={{ p.productid }}"
+                            class="btn btn-outline-primary btn-sm flex-grow-1 rounded-pill fw-bold">
+                            <i class="fa-solid fa-cart-plus me-1"></i>Add to Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+        {% else %}
+        <div class="col-12 text-center py-5">
+            <i class="fa-solid fa-box-open fa-4x text-muted mb-3 opacity-50"></i>
+            <h4 class="text-muted">No products found for this criteria.</h4>
+            <a href="{% url 'ItemSearch' %}" class="btn btn-primary mt-3">Try Another Search</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

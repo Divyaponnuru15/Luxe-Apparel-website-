@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="glass-card p-5 reveal">
+                <div class="text-center mb-4">
+                    <i class="fa-solid fa-user-plus fa-3x text-primary mb-3"></i>
+                    <h3 class="fw-bold">Create Account</h3>
+                    <p class="text-muted">Join LuxeApparel to start shopping.</p>
+                </div>
+
+                {% if message %}
+                <div class="alert {% if success %}alert-success{% else %}alert-danger{% endif %}" role="alert">
+                    {{ message }}
+                </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'Signup' %}">
+                    {% csrf_token %}
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted fw-bold small">USERNAME</label>
+                            <input type="text" name="username" class="form-control form-control-custom" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted fw-bold small">PASSWORD</label>
+                            <input type="password" name="password" class="form-control form-control-custom" required>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted fw-bold small">CONTACT NUMBER</label>
+                            <input type="text" name="contact" class="form-control form-control-custom" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted fw-bold small">EMAIL ADDRESS</label>
+                            <input type="email" name="email" class="form-control form-control-custom" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted fw-bold small">SHIPPING ADDRESS</label>
+                        <textarea name="address" class="form-control form-control-custom" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom w-100 py-2 mb-3">
+                        Register Account
+                    </button>
+                    <div class="text-center">
+                        <span class="text-muted small">Already have an account?</span>
+                        <a href="{% url 'Login' %}" class="fw-bold ms-1 text-primary text-decoration-none small">Login Here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block nav_links %}
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'UserHome' %}"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'ItemSearch' %}"><i class="fa-solid fa-magnifying-glass me-1"></i>Search Catalogue</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'ViewCart' %}"><i class="fa-solid fa-cart-shopping me-1"></i>My Cart</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'TrackOrder' %}">Track Order</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'Feedback' %}">Feedback</a></li>
+    <li class="nav-item ms-lg-3"><a class="btn btn-outline-danger btn-sm mt-1" href="{% url 'index' %}">Logout</a></li>
+{% endblock %}
+
+{% block content %}
+<!-- Full-screen fixed container for the new Three.js animated background -->
+<div id="boutique-bg" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1;
+    opacity: 0.9;">
+</div>
+
+<div class="container py-5 reveal" style="position: relative; z-index: 1;">
+    <div class="d-flex align-items-center justify-content-center mx-auto mb-5 gap-3" style="background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); padding: 2rem 3rem; border-radius: 50px; max-width: 700px; box-shadow: var(--glass-shadow); transition: background 0.4s, border 0.4s, box-shadow 0.4s;">
+        <i class="fa-solid fa-crown fa-2x text-primary"></i>
+        <div class="text-start">
+            {% if message %}
+                <h2 class="fw-bold mb-0 h5" style="line-height:1.2;">{{ message }}</h2>
+            {% else %}
+                <h2 class="fw-bold mb-0 h5" style="line-height:1.2;">Luxe <span class="text-gradient">Member</span></h2>
+            {% endif %}
+            <p class="text-muted mb-0 small" style="line-height:1.4; margin-top: 4px;">Your fashion journey starts here.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-3">
+            <div class="glass-card p-4 text-center h-100 shadow-sm transition-hover">
+                <i class="fa-solid fa-magnifying-glass fa-3x text-primary mb-3"></i>
+                <h5>Browse Apparels</h5>
+                <p class="text-muted small">Search and explore our premium collection.</p>
+                <a href="{% url 'ItemSearch' %}" class="btn btn-outline-primary w-100 mt-2">Browse</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="glass-card p-4 text-center h-100 shadow-sm transition-hover">
+                <i class="fa-solid fa-cart-shopping fa-3x text-success mb-3"></i>
+                <h5>Shopping Cart</h5>
+                <p class="text-muted small">View items you've selected to purchase.</p>
+                <a href="{% url 'ViewCart' %}" class="btn btn-outline-success w-100 mt-2">View Cart</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="glass-card p-4 text-center h-100 shadow-sm transition-hover">
+                <i class="fa-solid fa-truck-fast fa-3x text-warning mb-3"></i>
+                <h5>Track Orders</h5>
+                <p class="text-muted small">Check the status of your recent purchases.</p>
+                <a href="{% url 'TrackOrder' %}" class="btn btn-outline-warning w-100 mt-2">Track</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+    // Initialize Three.js scene for the custom 3D Apparel Background
+    const container = document.getElementById('boutique-bg');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0xebedee, 0.015);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 25;
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    // Minimalistic premium lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    dirLight.position.set(10, 20, 10);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    scene.add(dirLight);
+
+    const fillLight = new THREE.PointLight(0xffb6c1, 0.4); 
+    fillLight.position.set(-10, -5, -10);
+    scene.add(fillLight);
+
+    // Premium pastel color palette for fashion items
+    const materials = [
+        new THREE.MeshPhysicalMaterial({ color: 0xffb6c1, roughness: 0.2, metalness: 0.1, clearcoat: 0.5 }), // Light Pink
+        new THREE.MeshPhysicalMaterial({ color: 0xadd8e6, roughness: 0.2, metalness: 0.1, clearcoat: 0.5 }), // Light Blue
+        new THREE.MeshPhysicalMaterial({ color: 0xf5f5dc, roughness: 0.2, metalness: 0.1, clearcoat: 0.5 }), // Beige
+        new THREE.MeshPhysicalMaterial({ color: 0xe6e6fa, roughness: 0.2, metalness: 0.1, clearcoat: 0.5 }), // Lavender
+        new THREE.MeshPhysicalMaterial({ color: 0xe0ffff, roughness: 0.2, metalness: 0.1, clearcoat: 0.5 })  // Light Cyan
+    ];
+
+    const objects = [];
+
+    function createBag(material) {
+        const group = new THREE.Group();
+        const bodyGeo = new THREE.BoxGeometry(2.5, 3.2, 1.2);
+        const body = new THREE.Mesh(bodyGeo, material);
+        body.castShadow = true; body.receiveShadow = true;
+        group.add(body);
+        
+        const handleGeo = new THREE.TorusGeometry(0.7, 0.1, 16, 32, Math.PI);
+        const handle = new THREE.Mesh(handleGeo, material);
+        handle.position.y = 1.6;
+        handle.castShadow = true;
+        group.add(handle);
+        return group;
+    }
+
+    function createBox(material) {
+        const geo = new THREE.BoxGeometry(2.5, 1.2, 2.5);
+        const mesh = new THREE.Mesh(geo, material);
+        mesh.castShadow = true; mesh.receiveShadow = true;
+        return mesh;
+    }
+
+    function createHanger(material) {
+        const group = new THREE.Group();
+        
+        const shape = new THREE.Shape();
+        shape.moveTo(0, 0);
+        shape.lineTo(2.5, -1);
+        shape.lineTo(-2.5, -1);
+        shape.lineTo(0, 0);
+        
+        const extrudeSettings = { depth: 0.15, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.05, bevelThickness: 0.05 };
+        const bodyGeo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+        const body = new THREE.Mesh(bodyGeo, material);
+        body.position.set(0, 0, -0.075); 
+        body.castShadow = true; body.receiveShadow = true;
+        group.add(body);
+        
+        const hookGeo = new THREE.TorusGeometry(0.4, 0.06, 16, 32, Math.PI * 1.5);
+        const hook = new THREE.Mesh(hookGeo, material);
+        hook.position.set(0, 0.4, 0);
+        hook.rotation.z = -Math.PI / 4;
+        hook.castShadow = true;
+        group.add(hook);
+        
+        return group;
+    }
+
+    function createShirt(material) {
+        const group = new THREE.Group();
+        const shape = new THREE.Shape();
+        shape.moveTo(-1.5, -2);
+        shape.lineTo(-1.5, 0.5);
+        shape.lineTo(-2.5, 0.5);
+        shape.lineTo(-2.5, 1.5);
+        shape.lineTo(-1, 2);
+        shape.quadraticCurveTo(0, 1.5, 1, 2);
+        shape.lineTo(2.5, 1.5);
+        shape.lineTo(2.5, 0.5);
+        shape.lineTo(1.5, 0.5);
+        shape.lineTo(1.5, -2);
+        shape.lineTo(-1.5, -2);
+
+        const extrudeSettings = { depth: 0.3, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.05, bevelThickness: 0.05 };
+        const bodyGeo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+        const body = new THREE.Mesh(bodyGeo, material);
+        body.position.set(0, 0, -0.15); 
+        body.castShadow = true; body.receiveShadow = true;
+        group.add(body);
+        return group;
+    }
+
+    function createDress(material) {
+        const group = new THREE.Group();
+        const shape = new THREE.Shape();
+        shape.moveTo(-2, -2.5);
+        shape.lineTo(-1, 0.5);
+        shape.lineTo(-1.2, 2);
+        shape.lineTo(-0.8, 2.2);
+        shape.quadraticCurveTo(0, 1.5, 0.8, 2.2);
+        shape.lineTo(1.2, 2);
+        shape.lineTo(1, 0.5);
+        shape.lineTo(2, -2.5);
+        shape.lineTo(-2, -2.5);
+
+        const extrudeSettings = { depth: 0.2, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.05, bevelThickness: 0.05 };
+        const bodyGeo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+        const body = new THREE.Mesh(bodyGeo, material);
+        body.position.set(0, 0, -0.1); 
+        body.castShadow = true; body.receiveShadow = true;
+        group.add(body);
+        return group;
+    }
+
+    // Populate the scene with 18 items, keeping them exclusively on the sides for a clean look
+    for (let i = 0; i < 18; i++) {
+        let obj;
+        const mat = materials[Math.floor(Math.random() * materials.length)];
+        const type = Math.floor(Math.random() * 5); // Now 5 types: bag, box, hanger, shirt, dress
+        if (type === 0) obj = createBag(mat);
+        else if (type === 1) obj = createBox(mat);
+        else if (type === 2) obj = createHanger(mat);
+        else if (type === 3) obj = createShirt(mat);
+        else obj = createDress(mat);
+
+        // Keep objects strictly on left or right side to avoid disturbing center text
+        const isLeft = Math.random() > 0.5;
+        obj.position.x = isLeft ? (-14 - Math.random() * 20) : (14 + Math.random() * 20);
+        obj.position.y = (Math.random() - 0.5) * 45;
+        // Keep objects pushed back to act as a side background
+        obj.position.z = (Math.random() - 0.5) * 15 - 5;
+        
+        obj.rotation.x = Math.random() * Math.PI;
+        obj.rotation.y = Math.random() * Math.PI;
+        obj.rotation.z = Math.random() * Math.PI;
+        
+        obj.userData = {
+            rotSpeedX: (Math.random() - 0.5) * 0.005,
+            rotSpeedY: (Math.random() - 0.5) * 0.005,
+            rotSpeedZ: (Math.random() - 0.5) * 0.005,
+            floatSpeed: Math.random() * 0.01 + 0.005,
+            floatOffset: Math.random() * Math.PI * 2
+        };
+
+        scene.add(obj);
+        objects.push(obj);
+    }
+
+    // Interactive mouse movement for gentle parallax
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    const windowHalfX = window.innerWidth / 2;
+    const windowHalfY = window.innerHeight / 2;
+
+    document.addEventListener('mousemove', (e) => {
+        targetX = (e.clientX - windowHalfX) * 0.01;
+        targetY = (e.clientY - windowHalfY) * 0.01;
+    });
+
+    function updateThreeTheme() {
+        if (document.documentElement.getAttribute('data-theme') === 'dark') {
+            scene.fog.color.setHex(0x0f172a);
+        } else {
+            scene.fog.color.setHex(0xebedee);
+        }
+    }
+    updateThreeTheme();
+    new MutationObserver(updateThreeTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+        requestAnimationFrame(animate);
+        const time = clock.getElapsedTime();
+
+        objects.forEach(obj => {
+            obj.rotation.x += obj.userData.rotSpeedX;
+            obj.rotation.y += obj.userData.rotSpeedY;
+            obj.rotation.z += obj.userData.rotSpeedZ;
+            obj.position.y += Math.sin(time * obj.userData.floatSpeed * 100 + obj.userData.floatOffset) * 0.01;
+        });
+
+        // Smooth camera movement
+        mouseX += (targetX - mouseX) * 0.05;
+        mouseY += (targetY - mouseY) * 0.05;
+        
+        camera.position.x += (mouseX - camera.position.x) * 0.05;
+        camera.position.y += (-mouseY - camera.position.y) * 0.05;
+        camera.lookAt(scene.position);
+
+        renderer.render(scene, camera);
+    }
+    
+    // Start animation loop
+    animate();
+
+    // Handle resize
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+</script>
+{% endblock %}

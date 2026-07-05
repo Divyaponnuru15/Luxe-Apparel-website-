@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block extra_css %}
+<style>
+    /* Empty Cart Animation */
+    .moving-cart {
+        display: inline-block;
+        animation: driveCart 4s ease-in-out infinite;
+    }
+    
+    @keyframes driveCart {
+        0% { transform: translateX(-60px) rotate(-5deg); opacity: 0.6; }
+        50% { transform: translateX(60px) rotate(5deg); opacity: 1; color: var(--primary-color); }
+        100% { transform: translateX(-60px) rotate(-5deg); opacity: 0.6; }
+    }
+</style>
+{% endblock %}
+
+{% block nav_links %}
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'UserHome' %}"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'ItemSearch' %}"><i class="fa-solid fa-magnifying-glass me-1"></i>Search Catalogue</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'ViewCart' %}"><i class="fa-solid fa-cart-shopping me-1"></i>My Cart</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'TrackOrder' %}">Track Order</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'Feedback' %}">Feedback</a></li>
+    <li class="nav-item ms-lg-3"><a class="btn btn-outline-danger btn-sm mt-1" href="{% url 'index' %}">Logout</a></li>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5 reveal">
+    <div class="text-center mb-5 mt-4">
+        <i class="fa-solid fa-cart-shopping fa-3x text-success mb-3"></i>
+        <h2 class="display-6 fw-bold mb-3">Your <span class="text-gradient">Cart</span></h2>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="glass-card p-4">
+                {% if cart_items %}
+                    <div class="table-responsive">
+                        <table class="table table-custom text-center align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Item ID</th>
+                                    <th>Product Name</th>
+                                    <th>Price</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart_items %}
+                                <tr>
+                                    <td class="fw-bold text-muted">#{{ item.productid }}</td>
+                                    <td class="fw-medium">{{ item.productname }}</td>
+                                    <td class="text-success fw-bold">₹{{ item.cost|floatformat:0|intcomma }}</td>
+                                    <td>
+                                        <a href="{% url 'RemoveCart' %}?pid={{ item.productid }}" class="btn btn-outline-danger btn-sm rounded-pill">
+                                            <i class="fa-solid fa-trash me-1"></i>Remove
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-4 border-top">
+                        <a href="{% url 'ItemSearch' %}" class="btn btn-link text-decoration-none text-muted">
+                            <i class="fa-solid fa-arrow-left me-1"></i>Continue Shopping
+                        </a>
+                        <a href="{% url 'Checkout' %}" class="btn btn-success px-4 py-2 rounded-pill fw-bold shadow-sm">
+                            Proceed to Checkout <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="fa-solid fa-cart-shopping fa-4x text-muted moving-cart"></i>
+                        </div>
+                        <h4 class="text-muted">Your cart is empty.</h4>
+                        <p class="text-secondary mb-4">Looks like you haven't added anything yet.</p>
+                        <a href="{% url 'ItemSearch' %}" class="btn btn-primary-custom px-4 py-2">Start Shopping</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

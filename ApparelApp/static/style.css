@@ -1,0 +1,352 @@
+/* Modern Custom Variables */
+:root {
+    --primary-color: #6366f1;
+    --primary-hover: #4f46e5;
+    --secondary-color: #f8fafc;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    --card-text: #0f172a;
+    --navbar-bg: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] {
+    --primary-color: #818cf8;
+    --primary-hover: #6366f1;
+    --secondary-color: #1e293b;
+    --text-dark: #f8fafc;
+    --text-muted: #94a3b8;
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --glass-bg: rgba(30, 41, 59, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    --card-text: #f8fafc;
+    --navbar-bg: rgba(15, 23, 42, 0.85);
+    --table-th-bg: rgba(15, 23, 42, 0.9);
+}
+
+/* Dark Mode Overrides for Bootstrap Utilities */
+[data-theme="dark"] .text-muted {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .text-dark {
+    color: var(--text-dark) !important;
+}
+
+[data-theme="dark"] .text-secondary {
+    color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .bg-white {
+    background-color: transparent !important;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .form-control-custom,
+[data-theme="dark"] .input-group-text {
+    background-color: rgba(15, 23, 42, 0.6) !important;
+    color: var(--text-dark) !important;
+    border-color: var(--glass-border) !important;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .navbar.scrolled {
+    background: rgba(15, 23, 42, 0.95);
+}
+
+/* Global Aesthetics */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Typography Gradient */
+.text-gradient {
+    background: linear-gradient(to right, var(--primary-color), #8b5cf6);
+    background-clip: text;
+    /* standard property */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Base Layout Wrapper */
+.main-wrapper {
+    flex: 1;
+    margin-top: 80px;
+    /* Offset for dynamic navbar */
+    padding-bottom: 3rem;
+}
+
+/* Navbar Enhancements */
+.bg-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.transition-nav {
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar.scrolled {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    background: rgba(15, 23, 42, 0.95);
+    /* Transforms to darker blur on scroll */
+}
+
+.navbar.scrolled .navbar-brand,
+.navbar.scrolled .nav-link {
+    color: #fff !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(0, 0, 0, 0.6);
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus {
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+/* Hero & Splash Areas */
+.hero-section {
+    position: relative;
+    padding: 6rem 0;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.6);
+}
+
+/* Cards & Glassmorphism */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 1rem;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(8px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s, background 0.4s;
+    color: var(--card-text);
+}
+
+.glass-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .glass-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Forms */
+.form-control-custom {
+    border-radius: 0.75rem;
+    border: 1px solid #cbd5e1;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s;
+}
+
+.form-control-custom:focus {
+    box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25);
+    border-color: var(--primary-color);
+}
+
+/* Buttons */
+.btn-primary-custom {
+    background: linear-gradient(135deg, var(--primary-color), #8b5cf6);
+    color: #fff;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+/* Product Cards */
+.product-img-wrapper {
+    overflow: hidden;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    position: relative;
+    max-height: 250px;
+}
+
+.product-img-wrapper img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.glass-card:hover .product-img-wrapper img {
+    transform: scale(1.05);
+}
+
+/* Tables */
+.table-custom {
+    background: transparent;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.table-custom th {
+    background-color: var(--table-th-bg, var(--text-dark));
+    color: #fff !important;
+    font-weight: 500;
+    border-bottom: none;
+}
+
+.table-custom td {
+    vertical-align: middle;
+    color: var(--card-text);
+}
+
+[data-theme="dark"] .table-custom {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--card-text);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-hover-color: var(--card-text);
+}
+
+[data-theme="dark"] .table-custom tr {
+    border-color: var(--glass-border);
+}
+
+[data-theme="dark"] .table-custom td {
+    background-color: transparent !important;
+    color: var(--card-text) !important;
+}
+
+/* Lazy Loading Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+    filter: blur(10px);
+    transition: all 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* Stagger reveals */
+.reveal.delay-1 {
+    transition-delay: 0.1s;
+}
+
+.reveal.delay-2 {
+    transition-delay: 0.2s;
+}
+
+.reveal.delay-3 {
+    transition-delay: 0.3s;
+}
+
+.reveal.delay-4 {
+    transition-delay: 0.4s;
+}
+
+.reveal.delay-5 {
+    transition-delay: 0.5s;
+}
+
+/* Custom Adaptive Footer */
+.footer-custom {
+    background: var(--glass-bg);
+    color: var(--card-text);
+    border-top: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.4s ease, color 0.4s ease, border-top 0.4s ease;
+}
+
+/* User ChatGPT code */
+/* Hero Section */
+/* Hero Section */
+.hero {
+    position: relative;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    /* We completely removed `opacity: 0.7` from here! 
+       Opacity on the parent dims the child text too. */
+}
+
+/* The overlay layer applies the blur and dark tint BEHIND the text */
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.15); /* very light darkening layer */
+    backdrop-filter: blur(2px); /* Lighter blur as requested */
+    -webkit-backdrop-filter: blur(2px);
+    pointer-events: none;
+    z-index: 0; /* Ensures it stays behind the text */
+}
+
+/* Hero content wrapper */
+.hero-content {
+    position: relative;
+    z-index: 10; /* Ensures text is securely ON TOP of the blur overlay */
+    padding: 40px 20px;
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: 15px;
+    color: #ffffff;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Optional text shadow for better contrast */
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.4);
+}

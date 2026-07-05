@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block nav_links %}
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'AddProduct' %}">Add Product</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'ViewOrders' %}">View Orders</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'ViewFeedback' %}">View Feedback</a></li>
+    <li class="nav-item ms-lg-3"><a class="btn btn-outline-danger btn-sm mt-1" href="{% url 'index' %}">Logout</a></li>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5 reveal">
+    <div class="text-center mb-5 mt-4">
+        <i class="fa-solid fa-boxes-packing fa-3x text-success mb-3"></i>
+        <h2 class="display-6 fw-bold mb-3">Registered <span class="text-gradient">Orders</span></h2>
+        <p class="text-muted">Review and track customer purchases.</p>
+    </div>
+
+    <div class="glass-card p-4">
+        {% if orders %}
+            <div class="table-responsive">
+                <table class="table table-custom table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Purchaser Name</th>
+                            <th>Product IDs</th>
+                            <th>Order Date</th>
+                            <th>Purchaser Details</th>
+                            <th>Products</th>
+                            <th>Amount</th>
+                            <th>Card No</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td class="fw-bold">{{ order.purchaser_name }}</td>
+                            <td class="text-muted small">{{ order.product_id }}</td>
+                            <td>{{ order.purchase_date }}</td>
+                            <td class="small">{{ order.purchaser_details }}</td>
+                            <td class="small text-secondary">{{ order.product_details }}</td>
+                            <td class="fw-bold text-success">₹{{ order.amount|floatformat:0|intcomma }}</td>
+                            <td class="text-muted font-monospace"><i class="fa-brands fa-cc-visa me-1"></i>{{ order.card_no|truncatechars:10 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fa-solid fa-box-open fa-3x text-muted mb-3 opacity-50"></i>
+                <h5 class="text-muted">No orders found.</h5>
+            </div>
+        {% endif %}
+        
+        <div class="text-center mt-4 border-top pt-4">
+             <a href="javascript:history.back()" class="text-muted small text-decoration-none"><i class="fa-solid fa-arrow-left me-1"></i>Back</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

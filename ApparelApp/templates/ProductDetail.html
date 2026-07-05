@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block nav_links %}
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'UserHome' %}"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'ItemSearch' %}"><i class="fa-solid fa-magnifying-glass me-1"></i>Search Catalogue</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'ViewCart' %}"><i class="fa-solid fa-cart-shopping me-1"></i>My Cart</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'TrackOrder' %}">Track Order</a></li>
+    <li class="nav-item"><a class="nav-link nav-hover" href="{% url 'Feedback' %}">Feedback</a></li>
+    <li class="nav-item ms-lg-3"><a class="btn btn-outline-danger btn-sm mt-1" href="{% url 'index' %}">Logout</a></li>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5 reveal">
+    <div class="mb-4">
+        <a href="javascript:history.back()" class="btn btn-link text-decoration-none text-muted ps-0">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Results
+        </a>
+    </div>
+
+    {% if p %}
+    <div class="row g-5 align-items-center">
+        <!-- Left Column: Product Image -->
+        <div class="col-lg-6">
+            <div class="glass-card p-3 shadow-lg rounded-4 overflow-hidden position-relative">
+                {% if p.image %}
+                    <img src="{% static 'products/' %}{{ p.image }}?v={% now 'U' %}" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 600px;" alt="{{ p.productname }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/600x600" class="img-fluid rounded-3 w-100" alt="Placeholder">
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right Column: Product Details -->
+        <div class="col-lg-6">
+            <h1 class="display-5 fw-bold mb-3">{{ p.productname }}</h1>
+            
+            <div class="d-flex align-items-center mb-4 gap-3">
+                <span class="badge bg-primary fs-6 py-2 px-3 rounded-pill">{{ p.product_brand }}</span>
+                <span class="badge bg-secondary fs-6 py-2 px-3 rounded-pill">{{ p.product_type }} | {{ p.product_style }}</span>
+            </div>
+            
+            <h2 class="text-success fw-bold display-6 mb-4">₹{{ p.cost|floatformat:0|intcomma }}</h2>
+            
+            <p class="lead text-secondary mb-5 lh-lg">
+                {{ p.description }}
+            </p>
+            
+            <div class="d-grid gap-3 d-sm-flex justify-content-sm-start">
+                <a href="{% url 'AddCart' %}?pid={{ p.productid }}" class="btn btn-primary-custom btn-lg px-5 py-3 rounded-pill fw-bold shadow">
+                    <i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+                </a>
+            </div>
+            
+            <div class="mt-5 pt-4 border-top">
+                <div class="d-flex align-items-center gap-3 text-muted">
+                    <i class="fa-solid fa-truck-fast fa-2x"></i>
+                    <div>
+                        <strong>Fast & Secure Delivery</strong>
+                        <p class="mb-0 small">Dispatched quickly across the state.</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fa-solid fa-triangle-exclamation fa-4x text-muted mb-3 opacity-50"></i>
+        <h3 class="text-muted">Product Not Found</h3>
+        <p class="text-secondary">We couldn't locate the details for this item.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
