@@ -79,3 +79,61 @@ def fetch_products_by_id_range(min_id=14):
     except Exception as e:
         print("fetch_products_by_id_range error:", e)
         return []
+
+# ---------------------------
+# CHECK AVAILABLE STOCK
+# ---------------------------
+def check_available_stock(pid, quantity):
+
+    with get_connection() as con:
+
+        with con.cursor() as cur:
+
+            cur.execute("""
+                SELECT stock_quantity, reserved_quantity
+                FROM addproduct
+                WHERE productid=%s
+            """, (pid,))
+
+            row = cur.fetchone()
+
+            if not row:
+                return False
+
+            stock = int(row[0])
+            reserved = int(row[1])
+
+            return (stock - reserved) >= quantity
+
+# ---------------------------
+# CREATE STOCK RESERVATION
+# ---------------------------
+def create_reservation(productid, user_id, quantity):
+
+    try:
+
+        with get_connection() as con:
+
+            with con.cursor() as cur:
+
+                # Increase reserved stock
+                cur.execute("""
+                    UPDATE addproduct
+                    SET reserved_quantity = reserved_quantity + %s
+                    WHERE productid=%s
+                """, (quantity, productid))
+
+                # Create reservation
+                cur.execute("""
+                    INSERT INTO stock_reservation
+                    (productid, user_id, quantity)
+                    VALUES (%s,%s,%s)
+                """, (productid, user_id, quantity))
+
+                con.commit()
+
+                return True
+
+    except Exception as e:
+        print(e)
+        return False

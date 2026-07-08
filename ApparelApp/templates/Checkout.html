@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+}
+
+
+.checkout-container {
+    width: 650px;
+    margin: 50px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.12);
+}
+
+
+h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #222;
+}
+
+
+h3 {
+    color: #444;
+    margin-top: 25px;
+}
+
+
+/* Product table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+
+th {
+    background: #2563eb;
+    color: white;
+    padding: 14px;
+}
+
+
+td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+
+tr:hover {
+    background: #f8fafc;
+}
+
+
+/* Total */
+
+.total {
+    margin-top: 25px;
+    background: #111827;
+    color: white;
+    padding: 18px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+
+/* Form */
+
+.payment-box {
+    margin-top: 30px;
+}
+
+
+label {
+    font-weight: bold;
+}
+
+
+input[type="text"],
+input[type="password"] {
+
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+
+    border: 1px solid #ccc;
+    border-radius: 10px;
+
+    font-size: 16px;
+}
+
+
+input[type="submit"] {
+
+    width: 100%;
+    padding: 14px;
+
+    background: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+input[type="submit"]:hover {
+
+    background: #1d4ed8;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="checkout-container">
+
+
+<h2>
+    Checkout Your Products
+</h2>
+
+
+
+<h3>
+    Your Products
+</h3>
+
+
+<table>
+
+<tr>
+    <th>
+        Product
+    </th>
+
+    <th>
+        Price
+    </th>
+</tr>
+
+
+{% for item in cart_items %}
+
+<tr>
+
+<td>
+    {{ item.productname }}
+</td>
+
+
+<td>
+    ₹{{ item.cost }}
+</td>
+
+
+</tr>
+
+{% endfor %}
+
+
+</table>
+
+
+
+<div class="total">
+
+Total Amount: ₹{{ amount }}
+
+</div>
+
+
+
+
+<div class="payment-box">
+
+
+<form action="/PaymentAction" method="post">
+
+{% csrf_token %}
+
+
+<input type="hidden" name="t1" value="{{ amount }}">
+
+
+
+<label>
+    Card Number
+</label>
+
+<input 
+type="text" 
+name="t2"
+placeholder="Enter card number">
+
+
+
+<label>
+    CVV
+</label>
+
+<input 
+type="password"
+name="t3"
+placeholder="Enter CVV">
+
+
+
+<input 
+type="submit"
+value="Pay Now">
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+</body>
+</html>
